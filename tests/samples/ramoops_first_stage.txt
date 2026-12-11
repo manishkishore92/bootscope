@@ -1,0 +1,7 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    1.611502] init: init first stage started!
+[    1.702004] init: [libfs_mgr] __mount(source=/dev/block/dm-1,target=/vendor,type=ext4)=-1: Invalid argument
+[    1.702120] init: Failed to mount /vendor: Invalid argument
+[    1.702233] init: Failed to mount required partitions early ...
+[    1.712100] init: Reboot start, reason: reboot,bootloader, reboot_target: bootloader
+[    1.790011] reboot: Restarting system with command 'bootloader'
