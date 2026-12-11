@@ -1,0 +1,54 @@
+--------- beginning of main
+12-09 10:14:01.102     1     1 I init    : init second stage started!
+12-09 10:14:01.240     1     1 I init    : Loading SELinux policy
+12-09 10:14:02.511     1     1 E init    : /vendor/etc/init/init.target.rc: 87: Invalid section keyword found
+12-09 10:14:02.830     1     1 W init    : type=1400 audit(0.0:4): avc: denied { set } for property=persist.vendor.camera.enableAdvanceFeatures pid=612 uid=1047 gid=1005 scontext=u:r:hal_camera_default:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=property_service permissive=0
+12-09 10:14:02.910   598   598 I auditd  : type=1400 audit(0.0:7): avc: denied { write } for comm="android.hardwar" name="brightness" dev="sysfs" ino=41210 scontext=u:r:hal_light_default:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0
+12-09 10:14:02.911   598   598 I auditd  : type=1400 audit(0.0:8): avc: denied { open } for comm="android.hardwar" path="/sys/devices/platform/soc/backlight/brightness" dev="sysfs" ino=41210 scontext=u:r:hal_light_default:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0
+12-09 10:14:02.990   701   701 I auditd  : type=1400 audit(0.0:9): avc: denied { read } for comm="fingerprint@2.1" name="goodix_fp" dev="tmpfs" ino=2211 scontext=u:r:hal_fingerprint_default:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+12-09 10:14:03.004     1     1 W libc    : Unable to set property "persist.vendor.camera.enableAdvanceFeatures" to "0x347" from uid:1047 gid:1005 pid:612: SELinux permission check failed
+12-09 10:14:03.120   640   640 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "libmmcamera_sensor_imx582.so" not found: needed by /vendor/lib64/libmmcamera2_sensor_modules.so in namespace (default)
+12-09 10:14:03.131     1     1 I init    : Service 'vendor.camera-provider-2-4' (pid 640) exited with status 1
+12-09 10:14:08.140   655   655 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "libmmcamera_sensor_imx582.so" not found: needed by /vendor/lib64/libmmcamera2_sensor_modules.so in namespace (default)
+12-09 10:14:08.151     1     1 I init    : Service 'vendor.camera-provider-2-4' (pid 655) exited with status 1
+12-09 10:14:13.160   670   670 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "libmmcamera_sensor_imx582.so" not found: needed by /vendor/lib64/libmmcamera2_sensor_modules.so in namespace (default)
+12-09 10:14:13.171     1     1 I init    : Service 'vendor.camera-provider-2-4' (pid 670) exited with status 1
+12-09 10:14:03.300     1     1 E init    : Could not start service 'vendor.ir-hal-1-0' as part of class 'hal': File /vendor/bin/hw/android.hardware.ir@1.0-service(labeled "u:object_r:vendor_file:s0") has incorrect label or no domain transition from u:r:init:s0 to another SELinux domain defined. Have you configured your service correctly? https://source.android.com/security/selinux/device-policy#label_new_services_and_address_denials
+12-09 10:14:03.420     1     1 E init    : cannot execv('/vendor/bin/sensors.qti'). See the 'Debugging init' section of init's README.md for tips: No such file or directory
+12-09 10:14:03.810   688   688 E linker  : library "libqti-perfd-client.so" needed or dlopened by "/system/lib64/libnativeloader.so" is not accessible for the namespace "classloader-namespace"
+12-09 10:14:03.990   502   502 I boot_progress_start: 4210
+12-09 10:14:04.010   502   502 D Zygote  : begin preload
+12-09 10:14:06.122  1311  1311 I SystemServer: Entered the Android system server!
+12-09 10:14:06.123  1311  1311 I boot_progress_system_run: 6122
+12-09 10:14:06.900   452   452 I hwservicemanager: getTransport: Cannot find entry android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default in either framework or device VINTF manifest.
+12-09 10:14:07.210   451   451 E servicemanager: Could not find android.hardware.vibrator.IVibrator/default in the VINTF manifest.
+12-09 10:14:07.400  1311  1388 I ServiceManagement: Waited one second for android.hardware.camera.provider@2.4::ICameraProvider/legacy/0. Waiting another...
+12-09 10:14:08.400  1311  1388 I ServiceManagement: Waited one second for android.hardware.camera.provider@2.4::ICameraProvider/legacy/0. Waiting another...
+12-09 10:14:09.410  1311  1388 I ServiceManagement: Waited one second for android.hardware.camera.provider@2.4::ICameraProvider/legacy/0. Waiting another...
+12-09 10:14:09.502  1311  1311 I boot_progress_pms_start: 9502
+12-09 10:14:11.880  1311  1311 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-09 10:14:11.880  1311  1311 E AndroidRuntime: java.lang.RuntimeException: Failed to boot service com.android.server.biometrics.sensors.fingerprint.FingerprintService: onStart threw an exception
+12-09 10:14:11.880  1311  1311 E AndroidRuntime: 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:212)
+12-09 10:14:11.880  1311  1311 E AndroidRuntime: 	at com.android.server.SystemServer.startOtherServices(SystemServer.java:1622)
+12-09 10:14:11.880  1311  1311 E AndroidRuntime: 	at com.android.server.SystemServer.run(SystemServer.java:892)
+12-09 10:14:11.880  1311  1311 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke interface method 'int android.hardware.biometrics.fingerprint.V2_1.IBiometricsFingerprint.setNotify()' on a null object reference
+12-09 10:14:11.880  1311  1311 E AndroidRuntime: 	at com.android.server.biometrics.sensors.fingerprint.hidl.Fingerprint21.getDaemon(Fingerprint21.java:401)
+12-09 10:14:11.880  1311  1311 E AndroidRuntime: 	... 7 more
+12-09 10:14:11.902   502   502 E Zygote  : Exit zygote because system server (pid 1311) has crashed
+12-09 10:14:12.010   725   725 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-09 10:14:12.010   725   725 F DEBUG   : Build fingerprint: 'myrom/lavender/lavender:14/UQ1A.240205.004/eng.manish:userdebug/test-keys'
+12-09 10:14:12.010   725   725 F DEBUG   : pid: 712, tid: 731, name: HwBinder:712_1  >>> /vendor/bin/hw/vendor.qti.hardware.display.composer-service <<<
+12-09 10:14:12.010   725   725 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000018
+12-09 10:14:12.011   725   725 F DEBUG   :       #00 pc 0000000000045c1c  /vendor/lib64/libsdmcore.so (sdm::HWDeviceDRM::SetupAtomic(sdm::HWLayers*, bool)+124) (BuildId: 4c2a9d)
+12-09 10:14:12.011   725   725 F DEBUG   :       #01 pc 0000000000043a10  /vendor/lib64/libsdmcore.so (sdm::HWDeviceDRM::Validate(sdm::HWLayers*)+48) (BuildId: 4c2a9d)
+12-09 10:14:12.011   725   725 F DEBUG   :       #02 pc 0000000000021f88  /vendor/lib64/libsdmcore.so (BuildId: 4c2a9d)
+12-09 10:14:12.300   502   502 I boot_progress_start: 12300
+12-09 10:14:12.320   502   502 D Zygote  : begin preload
+12-09 10:14:14.401  1502  1502 I SystemServer: Entered the Android system server!
+12-09 10:14:19.880  1502  1502 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-09 10:14:19.880  1502  1502 E AndroidRuntime: java.lang.RuntimeException: Failed to boot service com.android.server.biometrics.sensors.fingerprint.FingerprintService: onStart threw an exception
+12-09 10:14:19.880  1502  1502 E AndroidRuntime: 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:212)
+12-09 10:14:19.880  1502  1502 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke interface method 'int android.hardware.biometrics.fingerprint.V2_1.IBiometricsFingerprint.setNotify()' on a null object reference
+12-09 10:14:19.880  1502  1502 E AndroidRuntime: 	at com.android.server.biometrics.sensors.fingerprint.hidl.Fingerprint21.getDaemon(Fingerprint21.java:401)
+12-09 10:14:19.902   502   502 E Zygote  : Exit zygote because system server (pid 1502) has crashed
+12-09 10:14:20.300   502   502 I boot_progress_start: 20300
